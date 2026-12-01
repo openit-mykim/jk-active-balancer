@@ -16,3 +16,4 @@ apps/mobile/ios/Pods/
 apps/mobile/ios/build/
 apps/mobile/ios/*.xcworkspace/xcuserdata/
 apps/mobile/.bundle/
+apps/mobile/vendor/

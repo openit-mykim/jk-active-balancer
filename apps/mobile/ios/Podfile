@@ -30,5 +30,16 @@ target 'jkActiveBalancer' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+    # Some pods (e.g. AsyncStorage's resource bundle) still declare iOS 13.0;
+    # Xcode 27 rejects deployment targets below 15.0. Raise every pod target
+    # to React Native's own minimum so all Xcode versions build.
+    installer.pods_project.targets.each do |t|
+      t.build_configurations.each do |c|
+        current = c.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+        if current.nil? || Gem::Version.new(current) < Gem::Version.new(min_ios_version_supported)
+          c.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = min_ios_version_supported
+        end
+      end
+    end
   end
 end
