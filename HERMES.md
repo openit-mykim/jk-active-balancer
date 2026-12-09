@@ -22,7 +22,7 @@ immediate next action.
 
 ## Agent role
 
-Hermes is the coordinator. Use Paseo worktrees for non-trivial implementation,
+Hermes is the coordinator. Use Orca worktrees for non-trivial implementation,
 review, tests, documentation and investigation when work can be separated
 safely.
 
